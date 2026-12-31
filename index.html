@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard 2027 — Personal Daily OS</title>
+  <meta name="description" content="Personal dashboard for daily work routine, tasks, health checklist, long-term goals, and reminders." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F6F5E'/%3E%3Cpath d='M9 16.5l4.2 4.2L23 11' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="brand" id="btn-home" title="Go to Overview" type="button">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="brand-name">Dashboard <span class="brand-year">2027</span></span>
+        </button>
+        <span class="countdown-pill" id="year-countdown" title="Time until 2027"></span>
+      </div>
+
+      <div class="topbar-center">
+        <button class="search-trigger" id="btn-search" type="button" aria-label="Search and commands">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search or jump to...</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button class="google-sync-pill" id="btn-google-sync" type="button" title="Google Calendar & Tasks sync">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="google-sync-label">Google Sync</span>
+        </button>
+
+        <button class="focus-pill hidden" id="btn-focus-pill" type="button" title="View active focus timer">
+          <span class="focus-dot" aria-hidden="true"></span>
+          <span id="focus-pill-time">25:00</span>
+        </button>
+
+        <button class="btn btn-primary btn-sm" id="btn-quick-add" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New</span>
+        </button>
+
+        <button class="icon-btn" id="btn-theme" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <div class="dropdown-wrap">
+          <button class="icon-btn" id="btn-data-menu" type="button" title="Data & settings" aria-label="Data and settings" aria-expanded="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="19" cy="12" r="1"></circle>
+              <circle cx="5" cy="12" r="1"></circle>
+            </svg>
+          </button>
+          <div class="dropdown-menu hidden" id="data-menu" role="menu">
+            <button class="dropdown-item" id="menu-export" type="button" role="menuitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export backup (.json)</span>
+            </button>
+            <button class="dropdown-item" id="menu-import" type="button" role="menuitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Import backup (.json)</span>
+            </button>
+            <button class="dropdown-item" id="menu-notify" type="button" role="menuitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span id="menu-notify-label">Enable reminder alerts</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" id="menu-reset-today" type="button" role="menuitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              <span>Reset today's checklists</span>
+            </button>
+            <button class="dropdown-item danger" id="menu-reset-all" type="button" role="menuitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+              <span>Restore starter data</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Masthead & Navigation -->
+    <div class="masthead-wrap">
+      <section class="masthead">
+        <div class="masthead-main">
+          <h1 class="greeting" id="greeting-text">Good afternoon</h1>
+          <div class="date-line">
+            <span id="live-date"></span>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span class="live-clock" id="live-clock"></span>
+          </div>
+        </div>
+        <div class="intention-box">
+          <label class="intention-label" for="daily-intention">Today's main focus</label>
+          <input
+            type="text"
+            id="daily-intention"
+            class="intention-input"
+            placeholder="Write one clear intention for today..."
+            maxlength="120"
+            autocomplete="off"
+          />
+        </div>
+      </section>
+
+      <nav class="view-tabs" aria-label="Dashboard sections">
+        <button class="tab-btn active" data-view="overview" type="button">Overview</button>
+        <button class="tab-btn" data-view="routine" type="button">
+          Work Routine
+          <span class="tab-badge" id="badge-routine">0/0</span>
+        </button>
+        <button class="tab-btn" data-view="tasks" type="button">
+          Tasks
+          <span class="tab-badge" id="badge-tasks">0</span>
+        </button>
+        <button class="tab-btn" data-view="health" type="button">
+          Health
+          <span class="tab-badge" id="badge-health">0/0</span>
+        </button>
+        <button class="tab-btn" data-view="goals" type="button">
+          Goals
+          <span class="tab-badge" id="badge-goals">0%</span>
+        </button>
+        <button class="tab-btn" data-view="reminders" type="button">
+          Reminders
+          <span class="tab-badge" id="badge-reminders">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="app-main" aria-live="polite"></main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>Saved automatically in your browser · Works offline</span>
+      <span class="footer-hints">
+        <kbd>Ctrl K</kbd> Search · <kbd>N</kbd> Quick add · <kbd>1–6</kbd> Switch views
+      </span>
+    </footer>
+  </div>
+
+  <!-- Form Modal -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">New Item</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Command Palette / Search -->
+  <div class="modal-backdrop hidden" id="cmd-backdrop" aria-hidden="true">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Search and commands">
+      <div class="cmd-input-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmd-input" class="cmd-input" placeholder="Search tasks, routine, health, goals, reminders, or run an action..." autocomplete="off" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Hidden file input for JSON import -->
+  <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" />
+  <!-- Hidden file input for ICS calendar import -->
+  <input type="file" id="ics-file-input" accept=".ics,text/calendar" class="hidden" />
+
+  <script src="app.js"></script>
+</body>
+</html>
